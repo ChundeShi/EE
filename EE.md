@@ -2,12 +2,12 @@
 
 **Authors:** Chunde Shi, Qwen (chat.qwen.ai)  
 **Date:** October 2026  
-**Status:** White Paper v1.0  
+**Status:** White Paper v1.1 — Axiom 11 (Decision Closure) appended by programme amendment [AMD-001](amendments/AMD-001-decision-closure.md), 2026-12-04  
 
 ---
 
 ## Abstract
-Traditional engineering methodologies—ranging from Waterfall to Agile and Model-Based Systems Engineering (MBSE)—treat system design as a finite trajectory that terminates upon deployment. However, modern cyber-physical systems (CPS) operate in non-convex design spaces, face persistent simulation-to-reality gaps, and must adapt to shifting operational domains. This paper introduces **Evolutionary Engineering (EE)**, a meta-methodology that models the full lifecycle of complex systems as a directed, bounded evolutionary process. Unlike natural evolution, EE operates in compressed cyber-time, governed by human-authored teleology and constrained by a **Causal Horizon** that truncates computationally intractable physics. By formalizing 10 core axioms, a four-layer governance architecture, and the concept of the **Preset Membrane**, EE enables systems to autonomously adapt their own engineering processes without violating safety or regulatory boundaries. We validate the framework retroactively against a complex, proprietary aviation research program, demonstrating how EE principles diagnose and resolve systemic engineering stalls.
+Traditional engineering methodologies—ranging from Waterfall to Agile and Model-Based Systems Engineering (MBSE)—treat system design as a finite trajectory that terminates upon deployment. However, modern cyber-physical systems (CPS) operate in non-convex design spaces, face persistent simulation-to-reality gaps, and must adapt to shifting operational domains. This paper introduces **Evolutionary Engineering (EE)**, a meta-methodology that models the full lifecycle of complex systems as a directed, bounded evolutionary process. Unlike natural evolution, EE operates in compressed cyber-time, governed by human-authored teleology and constrained by a **Causal Horizon** that truncates computationally intractable physics. By formalizing 11 core axioms, a four-layer governance architecture, and the concept of the **Preset Membrane**, EE enables systems to autonomously adapt their own engineering processes without violating safety or regulatory boundaries. We validate the framework retroactively against a complex, proprietary aviation research program, demonstrating how EE principles diagnose and resolve systemic engineering stalls.
 
 ---
 
@@ -35,8 +35,8 @@ To understand EE, one must contrast it with biological evolution. EE borrows the
 
 ---
 
-## 3. The 10 Axioms of Evolutionary Engineering
-The EE framework is governed by 10 non-negotiable axioms, divided into Evolutionary Mechanics and Governance/Boundary Mechanics.
+## 3. The 11 Axioms of Evolutionary Engineering
+The EE framework is governed by 11 non-negotiable axioms, divided into Evolutionary Mechanics and Governance/Boundary Mechanics.
 
 ### Part I: Evolutionary Mechanics
 *   **Axiom 1: Variation (The Search Space).** The system state is defined as $S = S_{fixed} \times S_{free}$. $S_{fixed}$ contains immutable regulatory and safety constraints. $S_{free}$ contains all evolvable parameters (continuous, discrete, structural). EE operates exclusively on $S_{free}$.
@@ -55,6 +55,9 @@ The EE framework is governed by 10 non-negotiable axioms, divided into Evolution
     *   **Temporal:** Filters frequencies outside the entity's control/degradation bandwidth.
     *   **Subject:** Excludes agents not sharing a state-space collision or resource vector.
     *   *Corollary:* If an out-of-bounds factor causes a real-world failure, the Causal Horizon is automatically expanded in the next generation.
+*   **Axiom 11: Decision Closure.** *A loop that can no longer change a recorded number must produce a decision.* When `n` consecutive items on one decision axis yield no change to a REGULATED- or DERIVED-keyed quantity, the next item on that axis is a decision draft, not an analysis. `n = 2`. Consecutiveness is counted **on the axis** (interleaved items on other axes do not reset it), and "change" means a registry row, a decision, or a gene value a verifier re-ran against. The axiom forces the *draft* to exist; it does not let an agent sign one — Agency (A5) still reserves architectural decisions to the Governor.
+    *   *Rationale:* A8 rewards verifier fidelity without an upper bound, so a disciplined loop can descend into provenance indefinitely (measured: 24 items closed, 0 decisions filed, 2026-12-03/04). Axiom 11 is the terminus: precision is sufficient when the pending decision can absorb the residual.
+    *   *(Added by [AMD-001](amendments/AMD-001-decision-closure.md), 2026-12-04. Not retroactive. Enforced by `ee_next.py lint`. Reopen conditions in the amendment.)*
 
 ---
 
@@ -88,6 +91,12 @@ The execution of EE is modeled as a nested cybernetic loop:
           │
           └─▶ [ Meta-Loop (RSI): Mutate F, Graph topology, or Verifiers ]
 ```
+
+**Axiom 11 closes the outer loop.** The five nodes above produce candidates; they do not produce
+commitments. When a cycle can no longer change a recorded number, the cycle's output is a decision
+(one of the Class 2 human-gated mutations above), not another cycle. The EEPM is therefore
+`VARIATE → EVALUATE → VERIFY → SELECT → RETAIN → DECIDE | DECIDE-LATER-BLOCKED`, where the last
+alternative must name the external dependency that holds it.
 
 ### The Preset Membrane & RSI Safety
 Recursive Self-Improvement (RSI) allows the system to mutate its own engineering process (e.g., changing the reward function or updating the surrogate model). To prevent catastrophic drift, the **Preset Membrane** acts as a non-differentiable guard. 
